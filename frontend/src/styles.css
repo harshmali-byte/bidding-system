@@ -1,0 +1,152 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", sans-serif;
+  background: #f5f6fa;
+  color: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+}
+
+.header p {
+  margin: 0;
+  color: #4b5563;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e5e7eb;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+}
+
+.card.flash {
+  animation: flashGreen 0.4s ease-in-out;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.badge {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.badge.winning {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badge.outbid {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.price,
+.countdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.label {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.value {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.timer {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.timer.ended {
+  color: #b91c1c;
+}
+
+.bid-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bid-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.bid-button:not(:disabled):hover {
+  background: #1f2937;
+  transform: translateY(-1px);
+}
+
+.footer {
+  margin-top: 24px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+@keyframes flashGreen {
+  0% {
+    background: #dcfce7;
+  }
+  100% {
+    background: #ffffff;
+  }
+}
